@@ -1,0 +1,135 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Módulo 00 | Compilar para Pico W",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "-DALVO=${input:alvo}",
+        "-P",
+        "Ferramentas/compilar.cmake"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "BDL_ALVO": "${input:alvo}"
+        }
+      },
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $cm=(Get-Command cmake.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source; if (!$cm) { $cm=(Get-Item -Path (Join-Path $env:USERPROFILE '.pico-sdk/cmake/*/bin/cmake.exe') -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1).FullName }; if (!$cm) { $cm=(Get-Item -LiteralPath (Join-Path $env:ProgramFiles 'CMake/bin/cmake.exe') -ErrorAction SilentlyContinue).FullName }; if (!$cm) { throw 'CMake nao localizado. Consulte COMO_COMPILAR_E_EXECUTAR.md, secao 2, para instalar as ferramentas da Pico.' }; Write-Host ('CMake = ' + $cm); & $cm ('-DALVO=' + $env:BDL_ALVO) -P 'Ferramentas/compilar.cmake'; exit $LASTEXITCODE"
+        ]
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Módulo 00 | Configurar VS Code e compilar P01",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "-DCONFIGURAR_VSCODE=ON",
+        "-DALVO=P01",
+        "-P",
+        "Ferramentas/compilar.cmake"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $cm=(Get-Command cmake.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source; if (!$cm) { $cm=(Get-Item -Path (Join-Path $env:USERPROFILE '.pico-sdk/cmake/*/bin/cmake.exe') -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1).FullName }; if (!$cm) { $cm=(Get-Item -LiteralPath (Join-Path $env:ProgramFiles 'CMake/bin/cmake.exe') -ErrorAction SilentlyContinue).FullName }; if (!$cm) { throw 'CMake nao localizado. Consulte COMO_COMPILAR_E_EXECUTAR.md, secao 2, para instalar as ferramentas da Pico.' }; Write-Host ('CMake = ' + $cm); & $cm '-DCONFIGURAR_VSCODE=ON' '-DALVO=P01' -P 'Ferramentas/compilar.cmake'; exit $LASTEXITCODE"
+        ]
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Módulo 00 | Exportar ZIP independente",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "-DALVO=${input:alvo}",
+        "-P",
+        "Ferramentas/exportar.cmake"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "BDL_ALVO": "${input:alvo}"
+        }
+      },
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $cm=(Get-Command cmake.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source; if (!$cm) { $cm=(Get-Item -Path (Join-Path $env:USERPROFILE '.pico-sdk/cmake/*/bin/cmake.exe') -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1).FullName }; if (!$cm) { $cm=(Get-Item -LiteralPath (Join-Path $env:ProgramFiles 'CMake/bin/cmake.exe') -ErrorAction SilentlyContinue).FullName }; if (!$cm) { throw 'CMake nao localizado. Consulte COMO_COMPILAR_E_EXECUTAR.md, secao 2, para instalar as ferramentas da Pico.' }; Write-Host ('CMake = ' + $cm); & $cm ('-DALVO=' + $env:BDL_ALVO) -P 'Ferramentas/exportar.cmake'; exit $LASTEXITCODE"
+        ]
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "alvo",
+      "type": "pickString",
+      "description": "Escolha um programa ou TODOS",
+      "options": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "E03_V1",
+        "P05_GP18",
+        "P06_GP18",
+        "P07_GP18",
+        "P08_GP18",
+        "P09_GP18",
+        "P10_GP18_GP19",
+        "E03_V1_GP18_GP19",
+        "TODOS"
+      ],
+      "default": "P01"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# A extensão pode informar caminhos no cabeçalho de CMakeLists.txt.
+# O terminal pode receber os mesmos caminhos via -D ou pelo ambiente.
+# Só usamos a instalação do perfil local quando faltam caminhos válidos.
+if(CMAKE_HOST_WIN32)
+    file(TO_CMAKE_PATH "$ENV{USERPROFILE}" perfil)
+    set(sufixo ".exe")
+else()
+    set(perfil "$ENV{HOME}")
+    set(sufixo "")
+endif()
+set(base "${perfil}/.pico-sdk")
+
+function(localizar_sdk)
+    file(GLOB versoes LIST_DIRECTORIES true "${base}/sdk/2.*")
+    list(SORT versoes COMPARE NATURAL ORDER DESCENDING)
+    foreach(dir IN ITEMS "${PICO_SDK_PATH}" "$CACHE{PICO_SDK_PATH}"
+            "$ENV{PICO_SDK_PATH}" "${base}/sdk/2.1.1" ${versoes})
+        file(TO_CMAKE_PATH "${dir}" dir)
+        if(EXISTS "${dir}/external/pico_sdk_import.cmake" AND
+           EXISTS "${dir}/pico_sdk_init.cmake" AND EXISTS "${dir}/CMakeLists.txt")
+            set(PICO_SDK_PATH "${dir}" PARENT_SCOPE)
+            return()
+        endif()
+    endforeach()
+    message(FATAL_ERROR "Instale o Pico SDK 2.1.1 ou defina PICO_SDK_PATH.")
+endfunction()
+localizar_sdk()
+
+function(localizar_compilador)
+    file(GLOB versoes LIST_DIRECTORIES true "${base}/toolchain/*")
+    list(SORT versoes COMPARE NATURAL ORDER DESCENDING)
+    foreach(dir IN ITEMS "${PICO_TOOLCHAIN_PATH}" "$CACHE{PICO_TOOLCHAIN_PATH}"
+            "$ENV{PICO_TOOLCHAIN_PATH}" "${base}/toolchain/14_2_Rel1" ${versoes})
+        file(TO_CMAKE_PATH "${dir}" dir)
+        if(EXISTS "${dir}/bin/arm-none-eabi-gcc${sufixo}")
+            set(PICO_TOOLCHAIN_PATH "${dir}" PARENT_SCOPE)
+            return()
+        endif()
+    endforeach()
+    # Em instalações de sistema, o próprio SDK procura o compilador no PATH.
+endfunction()
+localizar_compilador()
+
+function(localizar_picotool)
+    get_filename_component(versao "${PICO_SDK_PATH}" NAME)
+    file(GLOB versoes LIST_DIRECTORIES true "${base}/picotool/2.*")
+    list(SORT versoes COMPARE NATURAL ORDER DESCENDING)
+    foreach(dir IN ITEMS "${picotool_DIR}" "$CACHE{picotool_DIR}" "$ENV{picotool_DIR}"
+            "${base}/picotool/${versao}" "${base}/picotool/2.1.1" ${versoes})
+        if(dir STREQUAL "")
+            continue()
+        endif()
+        file(TO_CMAKE_PATH "${dir}" dir)
+        foreach(pasta IN ITEMS "${dir}" "${dir}/picotool" "${dir}/lib/cmake/picotool")
+            if(EXISTS "${pasta}/picotoolConfig.cmake")
+                set(picotool_DIR "${pasta}" PARENT_SCOPE)
+                return()
+            endif()
+        endforeach()
+    endforeach()
+    # Caso o pacote não esteja instalado, o SDK trata a obtenção da ferramenta.
+endfunction()
+localizar_picotool()
+
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Perfil de compilacao" FORCE)
+endif()
+if(NOT PICO_BOARD STREQUAL "pico_w")
+    message(FATAL_ERROR "Este modulo utiliza a Pico W. Escolha pico_w e configure de novo.")
+endif()

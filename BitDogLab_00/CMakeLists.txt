@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.20)
+set(PICO_BOARD pico_w CACHE STRING "Pico W da BitDogLab")
+include(Ferramentas/ambiente.cmake)
+include(pico_sdk_import.cmake)
+
+project(BitDogLab_00 C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+pico_sdk_init()
+
+# Cada receita e usada tanto nesta compilacao coletiva quanto em sua pasta.
+include(Ferramentas/alvos.cmake)
+function(registrar_programa alvo)
+    if(alvo STREQUAL "E03_V1")
+        set(pasta E03)
+    else()
+        set(pasta "${alvo}")
+    endif()
+    include("${CMAKE_CURRENT_SOURCE_DIR}/${pasta}/firmware.cmake")
+endfunction()
+
+foreach(alvo IN LISTS ALVOS)
+    registrar_programa("${alvo}")
+endforeach()

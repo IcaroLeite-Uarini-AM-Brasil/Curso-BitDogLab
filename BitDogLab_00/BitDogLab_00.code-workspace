@@ -1,0 +1,38 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "terminal.integrated.profiles.windows": {
+            "BitDogLab 00 - PowerShell": {
+                "path": "${env:windir}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile"
+                ],
+                "overrideName": true,
+                "env": {
+                    "PICO_SDK_PATH": "${env:USERPROFILE}\\.pico-sdk\\sdk\\2.1.1",
+                    "PICO_TOOLCHAIN_PATH": "${env:USERPROFILE}\\.pico-sdk\\toolchain\\14_2_Rel1",
+                    "PATH": "${env:USERPROFILE}\\.pico-sdk\\cmake\\v3.31.5\\bin;${env:USERPROFILE}\\.pico-sdk\\toolchain\\14_2_Rel1\\bin;${env:PATH}"
+                }
+            }
+        },
+        "terminal.integrated.defaultProfile.windows": "BitDogLab 00 - PowerShell",
+        "terminal.integrated.env.windows": {
+            "PICO_SDK_PATH": "${env:USERPROFILE}\\.pico-sdk\\sdk\\2.1.1",
+            "PICO_TOOLCHAIN_PATH": "${env:USERPROFILE}\\.pico-sdk\\toolchain\\14_2_Rel1",
+            "PATH": "${env:USERPROFILE}\\.pico-sdk\\cmake\\v3.31.5\\bin;${env:USERPROFILE}\\.pico-sdk\\toolchain\\14_2_Rel1\\bin;${env:PATH}"
+        },
+        "terminal.integrated.cwd": "${workspaceFolder}",
+        "cmake.cmakePath": "${env:USERPROFILE}\\.pico-sdk\\cmake\\v3.31.5\\bin\\cmake.exe",
+        "cmake.configureOnOpen": false,
+        "cmake.generator": "Ninja",
+        "cmake.configureEnvironment": {
+            "PICO_SDK_PATH": "${env:USERPROFILE}\\.pico-sdk\\sdk\\2.1.1",
+            "PICO_TOOLCHAIN_PATH": "${env:USERPROFILE}\\.pico-sdk\\toolchain\\14_2_Rel1"
+        }
+    }
+}

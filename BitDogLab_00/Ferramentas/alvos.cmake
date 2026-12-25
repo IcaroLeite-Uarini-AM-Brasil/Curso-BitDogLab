@@ -1,0 +1,5 @@
+# Os onze programas iniciais usam Bibliotecas. Sete variantes permitem medir no conector.
+set(PRATICAS P01 P02 P03 P04 P05 P06 P07 P08 P09 P10)
+set(ORIGINAIS ${PRATICAS} E03_V1)
+set(VARIANTES P05_GP18 P06_GP18 P07_GP18 P08_GP18 P09_GP18 P10_GP18_GP19 E03_V1_GP18_GP19)
+set(ALVOS ${ORIGINAIS} ${VARIANTES})

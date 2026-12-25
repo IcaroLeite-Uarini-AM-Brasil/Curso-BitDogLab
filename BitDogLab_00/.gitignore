@@ -1,0 +1,12 @@
+build/
+build-testes/
+Evidencias/
+Exportados/
+CONFERENCIA_local.md
+Firmware_conferencia/
+*.uf2
+*.elf
+*.bin
+*.map
+*.o
+*/.vscode/

@@ -2,13 +2,53 @@
 
 [Início do curso](README.md) · [Roteiro das 12 aulas](BitDogLab_00/README.md) · [Medições](BitDogLab_00/BANCADA.md)
 
-Esta edição contém **288 arquivos**. Para seguir a execução, abra o roteiro da prática, localize `exemplo.c` e siga os nomes das funções até os módulos da placa. Nos programas originais esses módulos estão em `Bibliotecas`. Nas variantes com pontos de prova, estão nas subpastas `inc` e `src` de cada projeto.
+Esta edição contém **311 arquivos**. Para seguir a execução, abra o roteiro da prática, localize `exemplo.c` e siga os nomes das funções até os módulos da placa. Nos programas originais esses módulos estão em `Bibliotecas`. Nas variantes com pontos de prova, estão nas subpastas `inc` e `src` de cada projeto.
 
 **Organização** · [Curso](#curso) · [Módulo](#módulo) · [Aulas](#aulas) · [Bibliotecas](#bibliotecas) · [Ferramentas](#ferramentas) · [Testes](#testes) · [Ensaios_P05_P06](#ensaios_p05_p06)
 
 **Práticas e referência** · [P01](#p01) · [P02](#p02) · [P03](#p03) · [P04](#p04) · [P05](#p05) · [P06](#p06) · [P07](#p07) · [P08](#p08) · [P09](#p09) · [P10](#p10) · [E03](#e03)
 
 **Osciloscópio** · [E03_V1_GP18_GP19](#e03_v1_gp18_gp19) · [P05_GP18](#p05_gp18) · [P06_GP18](#p06_gp18) · [P07_GP18](#p07_gp18) · [P08_GP18](#p08_gp18) · [P09_GP18](#p09_gp18) · [P10_GP18_GP19](#p10_gp18_gp19)
+
+## Módulo I · Unidade 00 — Configuração do VS Code
+
+**Unidade independente de preparação do ambiente de desenvolvimento em C para a BitDogLab.**
+
+[Iniciar a unidade](01_00/README.md) · [Guia de bancada](01_00/GUIA.md)
+
+| Diretório | Finalidade |
+|---|---|
+| Independente | Configuração manual e compilação pelo PowerShell. |
+| Extensao | Importação pela extensão Raspberry Pi Pico. |
+| Testes | Verificação da lógica do programa em C. |
+
+### Relação dos 23 arquivos da unidade
+
+- [.gitignore](01_00/.gitignore)
+- [Ciclo_RGB_BitDogLab.png](01_00/Ciclo_RGB_BitDogLab.png)
+- [Extensao/rgb_250/.gitignore](01_00/Extensao/rgb_250/.gitignore)
+- [Extensao/rgb_250/CMakeLists.txt](01_00/Extensao/rgb_250/CMakeLists.txt)
+- [Extensao/rgb_250/main.c](01_00/Extensao/rgb_250/main.c)
+- [Extensao/rgb_250/pico_sdk_import.cmake](01_00/Extensao/rgb_250/pico_sdk_import.cmake)
+- [GUIA.md](01_00/GUIA.md)
+- [Independente/rgb_250/.gitignore](01_00/Independente/rgb_250/.gitignore)
+- [Independente/rgb_250/.vscode/c_cpp_properties.json](01_00/Independente/rgb_250/.vscode/c_cpp_properties.json)
+- [Independente/rgb_250/.vscode/settings.json](01_00/Independente/rgb_250/.vscode/settings.json)
+- [Independente/rgb_250/.vscode/tasks.json](01_00/Independente/rgb_250/.vscode/tasks.json)
+- [Independente/rgb_250/CMakeLists.txt](01_00/Independente/rgb_250/CMakeLists.txt)
+- [Independente/rgb_250/compilar.cmake](01_00/Independente/rgb_250/compilar.cmake)
+- [Independente/rgb_250/main.c](01_00/Independente/rgb_250/main.c)
+- [Independente/rgb_250/pico_sdk_import.cmake](01_00/Independente/rgb_250/pico_sdk_import.cmake)
+- [M01_U00_RGB_250.html](01_00/M01_U00_RGB_250.html)
+- [M01_U00_RGB_250.pdf](01_00/M01_U00_RGB_250.pdf)
+- [Pico_SDK.txt](01_00/Pico_SDK.txt)
+- [README.md](01_00/README.md)
+- [Testes/README.md](01_00/Testes/README.md)
+- [Testes/ensaio.c](01_00/Testes/ensaio.c)
+- [Testes/pico/stdlib.h](01_00/Testes/pico/stdlib.h)
+- [Unidade_01_00.md](01_00/Unidade_01_00.md)
+
+---
 
 ## Curso
 

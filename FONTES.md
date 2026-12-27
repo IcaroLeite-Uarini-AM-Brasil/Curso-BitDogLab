@@ -17,6 +17,19 @@ O curso reúne roteiros, aplicações em C, testes e registros de bancada da Bit
 | Desenvolvimento | [VS Code](https://code.visualstudio.com/), [extensão Raspberry Pi Pico](https://github.com/raspberrypi/pico-vscode) e [picotool](https://github.com/raspberrypi/picotool) |
 | Osciloscópio | [Manual Keysight 2000 série X em português, cap. 14](https://www.keysight.com/br/pt/assets/9018-03426/user-manuals/9018-03426.pdf#page=208) e [conexão das pontas](https://www.keysight.com/used/us/en/knowledge/guides/how-to-connect-an-oscilloscope-to-a-circuit) |
 
+## Unidade 01.00 · Configuração da BitDogLab no VS Code
+
+[Iniciar a unidade](01_00/README.md) · [Guia de bancada](01_00/GUIA.md) · [Avisos do Pico SDK](01_00/Pico_SDK.txt)
+
+| Assunto | Referências |
+|---|---|
+| Editor | [Perfis do VS Code](https://code.visualstudio.com/docs/configure/profiles) · [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) · [Raspberry Pi Pico](https://marketplace.visualstudio.com/items?itemName=raspberry-pi.raspberry-pi-pico) |
+| Compilação | [CMake](https://cmake.org/cmake/help/v3.31/manual/cmake.1.html) · [Ninja](https://ninja-build.org/manual.html) · [Arm GNU Toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) |
+| Pico SDK | [Versão 2.1.1](https://github.com/raspberrypi/pico-sdk/releases/tag/2.1.1) · [Versão 2.3.1](https://github.com/raspberrypi/pico-sdk/releases/tag/2.3.1) |
+| Gravação e comparação | [picotool](https://github.com/raspberrypi/picotool) · [fc.exe](https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/fc) |
+
+Em 27/12/2026, os três projetos executaram a sequência RGB na BitDogLab V5.3.1. O [diagrama](01_00/Ciclo_RGB_BitDogLab.png) mostra os tempos nominais do programa.
+
 ## Componentes externos
 
 Os arquivos `pico_sdk_import.cmake` preservam os avisos da Raspberry Pi. Consulte os textos distribuídos com o [Pico SDK](Terceiros/Pico_SDK.txt) e as [ferramentas GCC e Newlib](Terceiros/GCC_Newlib.txt). O usuário instala o SDK e o compilador separadamente. Os avisos de terceiros se aplicam aos respectivos componentes.

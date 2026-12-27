@@ -1,5 +1,29 @@
 # Curso BitDogLab • Do código ao osciloscópio
 
+## Módulo I · Unidade 00 — Configuração da BitDogLab no VS Code
+
+[![Configuração da BitDogLab](01_00/Ciclo_RGB_BitDogLab.png)](01_00/README.md)
+
+**Comece aqui!** Esta unidade independente ensina a construir o ambiente de desenvolvimento em C desde uma pasta vazia até a execução do primeiro programa na BitDogLab.
+
+Aprenda a configurar o VS Code, construir o CMakeLists.txt, instalar as ferramentas, compilar e gravar a Raspberry Pi Pico W.
+
+| Material | Acesso |
+|---|---|
+| Configuração completa do zero | [Iniciar a unidade](01_00/README.md) |
+| Guia detalhado de bancada | [Consultar o guia](01_00/GUIA.md) |
+| Projeto independente | [Código-fonte](01_00/Independente/rgb_250) |
+| Import Project | [Projeto para importação](01_00/Extensao/rgb_250) |
+| Apostila de 29 páginas | [Abrir PDF](01_00/M01_U00_RGB_250.pdf) |
+| Caderno interativo | [Baixar HTML](01_00/M01_U00_RGB_250.html?raw=true) |
+| Migração do SDK 2.1.1 para 2.3.1 | [Resultados experimentais](01_00/README.md#o-que-a-bancada-mostrou) |
+
+> **Prática validada em bancada** com BitDogLab V5.3.1, Raspberry Pi Pico W, Windows e VS Code.
+
+---
+
+## Módulo 00 · Do código ao osciloscópio
+
 **Como fazer dois LEDs piscarem em frequências diferentes usando um único núcleo?** Na BitDogLab, o LED verde completa dois ciclos por segundo e o azul completa cinco. A captura abaixo mostra os dois sinais medidos no conector de expansão.
 
 [Começar as 12 aulas](BitDogLab_00/README.md#aulas) · [Escolher um programa](#os-18-programas) · [Abrir o guia do VS Code](BitDogLab_00/Guia_BitDogLab_00_VSCode.pdf) · [Consultar os arquivos](ARQUIVOS.md)

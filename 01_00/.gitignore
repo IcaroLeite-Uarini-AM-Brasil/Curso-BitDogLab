@@ -1,0 +1,23 @@
+# Saídas locais e ajustes gerados ao importar a cópia de trabalho
+build/
+build-*/
+cmake-build-*/
+*.bin
+*.uf2
+*.o
+*.obj
+*.dis
+*.elf
+*.map
+*.hex
+*.exe
+*.log
+*.bak
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/Testes/ensaio
+/.vscode/
+/Extensao/rgb_250/.vscode/
+/Migracao_2_3_1/

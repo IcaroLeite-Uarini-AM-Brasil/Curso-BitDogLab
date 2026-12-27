@@ -1,0 +1,15 @@
+{
+    "configurations": [
+        {
+            "name": "Pico W",
+            "compilerPath": "C:/BitDogLab/Ferramentas_01_00/arm/bin/arm-none-eabi-gcc.exe",
+            "compilerArgs": ["-mcpu=cortex-m0plus", "-mthumb"],
+            "intelliSenseMode": "windows-gcc-arm",
+            "cStandard": "c11",
+            "compileCommands": [
+                "${workspaceFolder}/build/compile_commands.json"
+            ]
+        }
+    ],
+    "version": 4
+}

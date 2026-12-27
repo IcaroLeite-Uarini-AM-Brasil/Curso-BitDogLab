@@ -1,0 +1,19 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Configurar e compilar RGB",
+            "type": "process",
+            "command": "C:/BitDogLab/Ferramentas_01_00/cmake/bin/cmake.exe",
+            "args": ["-P", "compilar.cmake"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

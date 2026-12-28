@@ -15,7 +15,7 @@ Aprenda a configurar o VS Code, construir o CMakeLists.txt, instalar as ferramen
 | Projeto independente | [Código-fonte](01_00/Independente/rgb_250) |
 | Import Project | [Projeto para importação](01_00/Extensao/rgb_250) |
 | Apostila de 29 páginas | [Abrir PDF](01_00/M01_U00_RGB_250.pdf) |
-| Caderno interativo | [Baixar HTML](01_00/M01_U00_RGB_250.html?raw=true) |
+| Caderno interativo | [Acessar o caderno HTML](01_00/M01_U00_RGB_250.html) · Clique em **Download raw file** e abra o arquivo baixado no navegador. |
 | Migração do SDK 2.1.1 para 2.3.1 | [Resultados experimentais](01_00/README.md#o-que-a-bancada-mostrou) |
 
 > **Prática validada em bancada** com BitDogLab V5.3.1, Raspberry Pi Pico W, Windows e VS Code.
